@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daylight Uplink: the optional service for your Daylight Station</title>
+  <meta name="description" content="Daylight Uplink is the optional paid service for Daylight Station: one-click service connections, encrypted backup and one account for paid APIs. Your station stays at home. In development.">
+  <meta property="og:title" content="Daylight Uplink">
+  <meta property="og:description" content="Your station stays home. Uplink handles the rest.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/roboto-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="/"><img src="assets/logo.svg" alt="">Daylight Uplink</a>
+      <nav aria-label="Main">
+        <a href="#features">What it does</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">Questions</a>
+        <a class="join" href="mailto:mail@daylightstation.dev?subject=Daylight%20Uplink%3A%20waitlist%20interest&amp;body=Hi,%0A%0AI%27m%20interested%20in%20Daylight%20Uplink.%0A%0AWhat%20I%27d%20want%20to%20use%20it%20for%20%28optional%29:%0A%0A%0AMy%20name%20%28optional%29:%0A%0AThanks">Join the waitlist</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" style="padding-top:40px">
+        <div>
+          <h1>Your station stays home. Uplink handles the rest.</h1>
+          <p class="lede">Daylight Uplink is the optional service for people who would rather not register developer apps, juggle API keys or write backup scripts. One sign-in connects your calendar, fitness and AI tools, and keeps an encrypted copy of your settings.</p>
+          <div class="actions">
+            <a class="button primary" href="mailto:mail@daylightstation.dev?subject=Daylight%20Uplink%3A%20waitlist%20interest&amp;body=Hi,%0A%0AI%27m%20interested%20in%20Daylight%20Uplink.%0A%0AWhat%20I%27d%20want%20to%20use%20it%20for%20%28optional%29:%0A%0A%0AMy%20name%20%28optional%29:%0A%0AThanks">Join the waitlist</a>
+            <a class="button" href="#promise">Why it is optional</a>
+          </div>
+          <p class="status">In development. This page describes plans, not a product you can buy.</p>
+        </div>
+        <div class="panel">
+          <svg viewBox="0 0 520 560" role="img" aria-label="A house on a green hill. Four dotted lines rise from it to Calendar and mail, Fitness trackers, Encrypted backup and Paid APIs.">
+            <defs>
+              <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6d6"/><stop offset=".45" stop-color="#ffae1a"/><stop offset="1" stop-color="#ffae1a" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle cx="448" cy="64" r="86" fill="url(#sun)"/>
+            <circle cx="448" cy="64" r="22" fill="#ffae1a"/>
+            <path id="r1" class="route" d="M260 452 C260 380 120 360 120 304"/>
+            <path id="r2" class="route" d="M260 452 C260 360 400 340 400 254"/>
+            <path id="r3" class="route" d="M260 452 C260 330 150 300 150 194"/>
+            <path id="r4" class="route" d="M260 452 C260 300 380 220 380 114"/>
+            <g class="pill"><rect x="40" y="272" width="160" height="34" rx="17"/><text x="120" y="294" text-anchor="middle">Calendar and mail</text></g>
+            <g class="pill"><rect x="320" y="222" width="160" height="34" rx="17"/><text x="400" y="244" text-anchor="middle">Fitness trackers</text></g>
+            <g class="pill"><rect x="70" y="162" width="160" height="34" rx="17"/><text x="150" y="184" text-anchor="middle">Encrypted backup</text></g>
+            <g class="pill"><rect x="300" y="82" width="160" height="34" rx="17"/><text x="380" y="104" text-anchor="middle">Paid APIs</text></g>
+            <g class="pulse" fill="#e4481c">
+              <circle r="5"><animateMotion dur="4.2s" repeatCount="indefinite" begin="0s"><mpath href="#r1"/></animateMotion></circle>
+              <circle r="5"><animateMotion dur="4.6s" repeatCount="indefinite" begin="1s"><mpath href="#r2"/></animateMotion></circle>
+              <circle r="5"><animateMotion dur="5.0s" repeatCount="indefinite" begin="2s"><mpath href="#r3"/></animateMotion></circle>
+              <circle r="5"><animateMotion dur="5.4s" repeatCount="indefinite" begin="3s"><mpath href="#r4"/></animateMotion></circle>
+            </g>
+            <path d="M-60 560 C 60 440 460 440 580 560 Z" fill="#1e6b3a"/>
+            <path d="M-60 560 C 90 480 430 480 580 560 Z" fill="#174f2c" opacity=".55"/>
+            <g transform="translate(232 410)"><path d="M0 40 V18 L28 -6 L56 18 V40 Z" fill="#faf8f3"/><path d="M-6 20 L28 -10 L62 20" fill="none" stroke="#e4481c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="22" y="22" width="12" height="18" rx="2" fill="#1e6b3a"/></g>
+          </svg>
+        </div>
+      </section>
+
+      <section id="features">
+        <h2>Four chores your station could hand off</h2>
+        <p class="sub">Planned features. Each is meant to work on its own.</p>
+        <ul class="features">
+          <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12l5 5l-1.5 1.5a3.536 3.536 0 1 1 -5 -5l1.5 -1.5z" />
+  <path d="M17 12l-5 -5l1.5 -1.5a3.536 3.536 0 1 1 5 5l-1.5 1.5z" />
+  <path d="M3 21l2.5 -2.5" />
+  <path d="M18.5 5.5l2.5 -2.5" />
+  <path d="M10 11l-2 2" />
+  <path d="M13 14l-2 2" /></svg><h3>One-click connections</h3><p>Sign in to Google, Strava, Withings and more through the normal consent screen. No developer account to create and no tokens to copy. We plan to register and maintain the apps.</p></li>
+          <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3" />
+  <path d="M12 11m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+  <path d="M12 12l0 2.5" /></svg><h3>Encrypted secrets</h3><p>A backed-up copy of your passwords and keys, planned to be encrypted with a key your household holds.</p></li>
+          <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8l0 4l2 2" />
+  <path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5" /></svg><h3>Settings backup</h3><p>Your station's configuration, saved with its history and restorable onto a fresh install. Settings only, not your media.</p></li>
+          <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M14.8 9a2 2 0 0 0 -1.8 -1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1 -1.8 -1" />
+  <path d="M12 7v10" /></svg><h3>One account for paid APIs</h3><p>Use AI models, speech and other paid services through a single account, with spending caps you set. No separate keys to buy, rotate or lose.</p></li>
+          <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l-8 4l8 4l8 -4l-8 -4" />
+  <path d="M4 12l8 4l8 -4" />
+  <path d="M4 16l8 4l8 -4" /></svg><h3>Room to grow</h3><p>More services are added over time and show up in your station without a new install.</p></li>
+        </ul>
+      </section>
+
+      <section id="promise" style="padding-top:0">
+        <div class="promise">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M12 16m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+  <path d="M8 11v-5a4 4 0 0 1 8 0" /></svg>
+          <div>
+            <h2>Daylight Station works without it.</h2>
+            <p>Daylight Station is free and self-hosted. Uplink is meant to sell convenience: hosting, app approvals and someone else's API keys.</p>
+            <p>The aim is that every Uplink feature also has a self-hosted path, so you can run without it.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="how">
+        <h2>Set up once, then forget it</h2>
+        <p class="sub">The plan: your station keeps running at home, and Uplink only reaches out when a task needs an outside company.</p>
+        <ol class="steps">
+          <li><h3>Pair your station</h3><p>Sign in from the Admin screen and approve the pairing. It takes a minute.</p></li>
+          <li><h3>Turn on what you want</h3><p>Connections, backup and API access are separate switches. Pay only for the ones you use.</p></li>
+          <li><h3>Leave whenever you like</h3><p>The plan is that you can export your data and move each feature back to your own accounts and keys.</p></li>
+        </ol>
+      </section>
+
+      <section id="pricing">
+        <h2>Pricing</h2>
+        <p class="notice"><strong>Preview pricing.</strong> These figures are placeholders and will change before launch. Nothing is for sale yet.</p>
+        <div class="plans">
+          <div class="plan">
+            <h3>Self-hosted</h3><p class="for">The whole station, run your way.</p>
+            <p class="price">$0 <small>always</small></p><p class="price-note">Free and open source</p>
+            <ul>
+              <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>Every Daylight Station feature</li>
+              <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>Use your own accounts and keys</li>
+              <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>Community support</li>
+            </ul>
+            <a class="button" href="https://github.com/daylightstation/daylight-station">View the source</a>
+          </div>
+          <div class="plan main">
+            <h3>Uplink Home</h3><p class="for">For a household that wants it handled.</p>
+            <p class="price">$6 <small>per month</small></p><p class="price-note">or $60 a year</p>
+            <ul>
+              <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>One-click service connections</li>
+              <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>Encrypted secrets storage</li>
+              <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>Versioned settings backup and restore</li>
+              <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>Email support</li>
+            </ul>
+            <a class="button primary" href="mailto:mail@daylightstation.dev?subject=Daylight%20Uplink%3A%20interest%20in%20Uplink%20Home&amp;body=Hi,%0A%0AI%27m%20interested%20in%20Daylight%20Uplink.%0A%0AWhat%20I%27d%20want%20to%20use%20it%20for%20%28optional%29:%0A%0A%0AMy%20name%20%28optional%29:%0A%0AThanks">Join the waitlist</a>
+          </div>
+          <div class="plan">
+            <h3>API credits</h3><p class="for">Paid services without the paperwork.</p>
+            <p class="price">Usage <small>prepaid</small></p><p class="price-note">Starts at $5</p>
+            <ul>
+              <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>AI, speech and more through one account</li>
+              <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>Hard spending caps you control</li>
+              <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>Price shown before you buy</li>
+              <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10" /></svg>Added to Uplink Home</li>
+            </ul>
+            <a class="button" href="mailto:mail@daylightstation.dev?subject=Daylight%20Uplink%3A%20interest%20in%20API%20credits&amp;body=Hi,%0A%0AI%27m%20interested%20in%20Daylight%20Uplink.%0A%0AWhat%20I%27d%20want%20to%20use%20it%20for%20%28optional%29:%0A%0A%0AMy%20name%20%28optional%29:%0A%0AThanks">Join the waitlist</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>Questions</h2>
+        <div class="faq">
+          <details><summary>Does my station run on your servers?</summary><p>No. Your station stays on your own hardware. Uplink only handles the parts that need an outside company, such as app approvals and paid APIs.</p></details>
+          <details><summary>Can you read my secrets and backups?</summary><p>This is not built yet. The intended design encrypts them before they leave your station, with a key your household holds. Details will be published before any launch.</p></details>
+          <details><summary>What happens if I cancel?</summary><p>Not decided yet. The intent is that you can export your data and switch each feature back to your own accounts and keys.</p></details>
+          <details><summary>Which services will connect?</summary><p>Not final. Calendar, mail and fitness trackers are under consideration first, with AI models as the first paid API.</p></details>
+          <details><summary>When does it launch?</summary><p>There is no date, and no guarantee it will launch.</p></details>
+        </div>
+      </section>
+
+      <div class="cta">
+        <div><h2>Interested in Uplink?</h2><p>Send a note and say what you would use it for.</p></div>
+        <a class="button" href="mailto:mail@daylightstation.dev?subject=Daylight%20Uplink%3A%20waitlist%20interest&amp;body=Hi,%0A%0AI%27m%20interested%20in%20Daylight%20Uplink.%0A%0AWhat%20I%27d%20want%20to%20use%20it%20for%20%28optional%29:%0A%0A%0AMy%20name%20%28optional%29:%0A%0AThanks">Join the waitlist</a>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <p><strong>In development.</strong> Daylight Uplink is not yet available.</p>
+      <p><a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="https://daylightstation.dev">Daylight Station</a> &middot; <a href="https://github.com/daylightstation/daylight-station">GitHub</a></p>
+    </footer>
+  </div>
+  <!-- Icons: Tabler Icons, MIT License, https://tabler.io/icons -->
+</body>
+</html>
