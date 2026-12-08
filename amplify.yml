@@ -2,9 +2,11 @@ version: 1
 frontend:
   phases:
     build:
-      commands: []
+      commands:
+        - node --version
+        - node build.mjs
   artifacts:
-    baseDirectory: /
+    baseDirectory: site
     files:
       - '**/*'
   cache:
