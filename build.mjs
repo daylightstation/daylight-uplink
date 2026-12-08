@@ -13,4 +13,14 @@ const icon = n => {
 };
 const html = fs.readFileSync(path.join(src, 'index.template.html'), 'utf8').replace(/<!--icon:([\w-]+)-->/g, (_, n) => icon(n));
 fs.writeFileSync(path.join(out, 'index.html'), html);
+// Sitemap: the public pages, dated by their last commit.
+import { execFileSync } from 'node:child_process';
+const SITE = 'https://uplink.daylightstation.dev';
+const lastmod = f => { try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', f], { cwd: here, encoding: 'utf8' }).trim() || null; } catch { return null; } };
+const pages = [['/', 'src/index.template.html'], ['/privacy', 'src/privacy.html'], ['/terms', 'src/terms.html']];
+fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map(([u, f]) => { const d = lastmod(f); return `  <url><loc>${SITE}${u}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`; }).join('\n')}
+</urlset>
+`);
 console.log('built', html.length, 'bytes');
