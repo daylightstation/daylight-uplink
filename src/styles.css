@@ -114,6 +114,7 @@ details p { margin: 12px 0 0; color: var(--muted); max-width: 40rem; }
 p, li, h1, h2, h3, summary { text-wrap: pretty; }
 .join-status { margin: 0; color: #fff; font-weight: 600; }
 .join-status:empty { display: none; }
+.join-form [hidden] { display: none; }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
