@@ -99,6 +99,21 @@ details p { margin: 12px 0 0; color: var(--muted); max-width: 40rem; }
 .foot { color: var(--muted); font-size: 15px; padding: 56px 0 40px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .foot p { margin: 0; }
 
+.join-box { align-items: flex-start; scroll-margin-top: 24px; }
+.join-box > div { flex: 1 1 260px; }
+.join-form { flex: 1 1 340px; max-width: 460px; display: grid; gap: 14px; }
+.join-form label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; color: #fff; }
+.join-form label b { font-weight: 600; }
+.join-form label em { font-style: normal; font-weight: 400; color: rgba(255,255,255,.75); }
+.join-form input, .join-form select, .join-form textarea { font: 16px/1.4 var(--sans); color: var(--ink); background: #fff; border: 1px solid transparent; border-radius: 12px; padding: 11px 14px; width: 100%; }
+.join-form textarea { resize: vertical; }
+.join-form input:focus-visible, .join-form select:focus-visible, .join-form textarea:focus-visible { outline: 3px solid var(--amber); outline-offset: 1px; }
+.join-form .button { justify-self: start; cursor: pointer; font: 600 16px/1 var(--sans); }
+.join-form .button:disabled { opacity: .7; cursor: wait; }
+.join-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+p, li, h1, h2, h3, summary { text-wrap: pretty; }
+.join-status { margin: 0; color: #fff; font-weight: 600; }
+.join-status:empty { display: none; }
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }

@@ -20,7 +20,7 @@
         <a href="#how">How it works</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">Questions</a>
-        <a class="join" href="mailto:mail@daylightstation.dev?subject=Daylight%20Uplink%3A%20waitlist%20interest&amp;body=Hi,%0A%0AI%27m%20interested%20in%20Daylight%20Uplink.%0A%0AWhat%20I%27d%20want%20to%20use%20it%20for%20%28optional%29:%0A%0A%0AMy%20name%20%28optional%29:%0A%0AThanks">Join the waitlist</a>
+        <a class="join" href="#join">Join the waitlist</a>
       </nav>
     </header>
 
@@ -30,7 +30,7 @@
           <h1>Your station stays home. Uplink handles the rest.</h1>
           <p class="lede">Daylight Uplink is the optional service for people who would rather not register developer apps, juggle API keys or write backup scripts. One sign-in connects your calendar, fitness and AI tools, and keeps an encrypted copy of your settings.</p>
           <div class="actions">
-            <a class="button primary" href="mailto:mail@daylightstation.dev?subject=Daylight%20Uplink%3A%20waitlist%20interest&amp;body=Hi,%0A%0AI%27m%20interested%20in%20Daylight%20Uplink.%0A%0AWhat%20I%27d%20want%20to%20use%20it%20for%20%28optional%29:%0A%0A%0AMy%20name%20%28optional%29:%0A%0AThanks">Join the waitlist</a>
+            <a class="button primary" href="#join">Join the waitlist</a>
             <a class="button" href="#promise">Why it is optional</a>
           </div>
           <p class="status">In development. This page describes plans, not a product you can buy.</p>
@@ -119,7 +119,7 @@
               <li><!--icon:check-->Versioned settings backup and restore</li>
               <li><!--icon:check-->Email support</li>
             </ul>
-            <a class="button primary" href="mailto:mail@daylightstation.dev?subject=Daylight%20Uplink%3A%20interest%20in%20Uplink%20Home&amp;body=Hi,%0A%0AI%27m%20interested%20in%20Daylight%20Uplink.%0A%0AWhat%20I%27d%20want%20to%20use%20it%20for%20%28optional%29:%0A%0A%0AMy%20name%20%28optional%29:%0A%0AThanks">Join the waitlist</a>
+            <a class="button primary" href="#join" data-interest="home">Join the waitlist</a>
           </div>
           <div class="plan">
             <h3>API credits</h3><p class="for">Paid services without the paperwork.</p>
@@ -130,7 +130,7 @@
               <li><!--icon:check-->Price shown before you buy</li>
               <li><!--icon:check-->Added to Uplink Home</li>
             </ul>
-            <a class="button" href="mailto:mail@daylightstation.dev?subject=Daylight%20Uplink%3A%20interest%20in%20API%20credits&amp;body=Hi,%0A%0AI%27m%20interested%20in%20Daylight%20Uplink.%0A%0AWhat%20I%27d%20want%20to%20use%20it%20for%20%28optional%29:%0A%0A%0AMy%20name%20%28optional%29:%0A%0AThanks">Join the waitlist</a>
+            <a class="button" href="#join" data-interest="api-credits">Join the waitlist</a>
           </div>
         </div>
       </section>
@@ -146,10 +146,27 @@
         </div>
       </section>
 
-      <div class="cta">
-        <div><h2>Interested in Uplink?</h2><p>Send a note and say what you would use it for.</p></div>
-        <a class="button" href="mailto:mail@daylightstation.dev?subject=Daylight%20Uplink%3A%20waitlist%20interest&amp;body=Hi,%0A%0AI%27m%20interested%20in%20Daylight%20Uplink.%0A%0AWhat%20I%27d%20want%20to%20use%20it%20for%20%28optional%29:%0A%0A%0AMy%20name%20%28optional%29:%0A%0AThanks">Join the waitlist</a>
-      </div>
+      <section id="join" class="cta join-box">
+        <div>
+          <h2>Join the waitlist</h2>
+          <p>We will email you when Uplink opens, and only about Uplink. Unsubscribe any time.</p>
+        </div>
+        <form class="join-form" method="post" action="/api/waitlist">
+          <label><b>Email</b> <input type="email" name="email" required autocomplete="email" maxlength="254"></label>
+          <label><b>Name <em>(optional)</em></b> <input type="text" name="name" autocomplete="name" maxlength="80"></label>
+          <label><b>Most interested in</b>
+            <select name="interest">
+              <option value="general">Not sure yet</option>
+              <option value="home">Uplink Home</option>
+              <option value="api-credits">API credits</option>
+            </select>
+          </label>
+          <label><b>What would you use it for? <em>(optional)</em></b> <textarea name="use" rows="3" maxlength="600"></textarea></label>
+          <label class="hp" aria-hidden="true"><b>Website</b> <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="button" type="submit">Join the waitlist</button>
+          <p class="join-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
     </main>
 
     <footer class="foot">
@@ -157,6 +174,29 @@
       <p><a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="https://daylightstation.dev">Daylight Station</a> &middot; <a href="https://github.com/daylightstation/daylight-station">GitHub</a></p>
     </footer>
   </div>
+  <script>
+    // Optional: the form posts without this. With it, the plan buttons pre-select their
+    // offer and the result shows in place.
+    (() => {
+      const form = document.querySelector('.join-form');
+      document.querySelectorAll('a[href="#join"]').forEach(a => a.addEventListener('click', () => {
+        if (a.dataset.interest) form.interest.value = a.dataset.interest;
+        setTimeout(() => form.email.focus({ preventScroll: true }), 400);
+      }));
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const status = form.querySelector('.join-status'), button = form.querySelector('button');
+        button.disabled = true; status.textContent = 'Sending...';
+        try {
+          const r = await fetch(form.action, { method: 'POST', headers: { accept: 'application/json' }, body: new URLSearchParams(new FormData(form)) });
+          const o = await r.json();
+          status.textContent = `${o.title}. ${o.text}`;
+          if (o.ok) form.querySelectorAll('label, button').forEach(el => el.hidden = true);
+        } catch { status.textContent = 'Something went wrong. Please try again in a minute.'; }
+        button.disabled = false;
+      });
+    })();
+  </script>
   <!-- Icons: Tabler Icons, MIT License, https://tabler.io/icons -->
 </body>
 </html>
