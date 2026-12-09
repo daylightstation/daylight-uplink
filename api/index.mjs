@@ -6,15 +6,17 @@
 // sends is signed (HMAC) so it carries its own state.
 //
 // Routes (paths as the function sees them):
-//   POST /waitlist      form: email, name?, use?, interest?, website (honeypot)
+//   POST /waitlist      form: email, list?, name?, use?, interest?, website (honeypot)
+//                       list is "waitlist" (default) or "updates" (Daylight Station news)
 //                       -> emails a signed confirm link. Nobody is added yet.
-//   GET  /confirm?t=    -> adds/updates the contact, opted in to the waitlist topic
+//   OPTIONS /waitlist   -> CORS preflight for the main site (STATION_ORIGIN) only
+//   GET  /confirm?t=    -> adds/updates the contact, opted in to that list's topic
 //   GET  /unsubscribe?t= -> confirmation page (a button, so link scanners can't unsubscribe)
 //   POST /unsubscribe   t= -> contact.UnsubscribeAll = true
 //
 // Everything that names a resource comes from the environment, set by deploy/deploy.mjs
-// from Infisical: SITE_ORIGIN, MAIL_FROM, SES_CONTACT_LIST, SES_WAITLIST_TOPIC,
-// SES_CONFIG_SET, SES_TEMPLATE, LINK_SIGNING_KEY.
+// from Infisical: SITE_ORIGIN, STATION_ORIGIN, MAIL_FROM, SES_CONTACT_LIST, SES_WAITLIST_TOPIC,
+// SES_UPDATES_TOPIC, SES_CONFIG_SET, SES_TEMPLATE, LINK_SIGNING_KEY.
 import crypto from 'node:crypto';
 import {
   SESv2Client, SendEmailCommand, GetContactCommand, CreateContactCommand, UpdateContactCommand,
@@ -25,6 +27,17 @@ const ses = new SESv2Client({});
 const CONFIRM_TTL_MS = 7 * 24 * 3600 * 1000;
 const INTERESTS = new Set(['general', 'home', 'api-credits']);
 const LIMITS = { email: 254, name: 80, use: 600 };
+
+// Each list a form can join. The waitlist is the default, so old forms keep working.
+const LISTS = {
+  waitlist: { topic: () => env.SES_WAITLIST_TOPIC, brand: 'Daylight Uplink', home: () => env.SITE_ORIGIN, source: 'uplink-waitlist',
+    subject: 'Confirm your spot on the Daylight Uplink waitlist', ask: 'join the Daylight Uplink waitlist',
+    done: 'Thanks for confirming. We will email you when Daylight Uplink opens, and only about Uplink.' },
+  updates: { topic: () => env.SES_UPDATES_TOPIC, brand: 'Daylight Station', home: () => env.STATION_ORIGIN, source: 'station-updates',
+    subject: 'Confirm Daylight Station updates', ask: 'get Daylight Station updates',
+    done: 'Thanks for confirming. You will get an email when there is something new in Daylight Station.' },
+};
+const listOf = k => (Object.hasOwn(LISTS, k) ? k : 'waitlist');
 
 // ---------- signed tokens ----------
 const b64u = buf => Buffer.from(buf).toString('base64url');
@@ -75,10 +88,11 @@ async function getContact(email) {
 const parseAttrs = c => { try { return JSON.parse(c?.AttributesData || '{}'); } catch { return {}; } };
 
 // ---------- pages ----------
-function page(status, title, html) {
+function page(status, title, html, list = 'waitlist') {
+  const { brand } = LISTS[list];
   const body = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>${esc(title)} · Daylight Uplink</title>
+<title>${esc(title)} · ${esc(brand)}</title>
 <style>
 body{margin:0;background:#fff;color:#1d1f1c;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:520px;margin:12vh auto 0;padding:0 24px}
@@ -90,7 +104,7 @@ p{margin:0 0 14px;color:#5d625a;text-wrap:pretty}a{color:#1e6b3a}
 button{font:600 16px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:13px 24px;border-radius:999px;border:0;background:#1e6b3a;color:#fff;cursor:pointer}
 </style></head><body><main><div class="card"><div class="strip"><i style="background:#E4481C"></i><i style="background:#FFAE1A"></i><i style="background:#8fb6dd"></i><i style="background:#3d5a2a"></i></div>
 <div class="in"><h1>${esc(title)}</h1>${html}</div></div>
-<p style="margin-top:20px;font-size:14px"><a href="${esc(env.SITE_ORIGIN)}/">Back to Daylight Uplink</a></p></main></body></html>`;
+<p style="margin-top:20px;font-size:14px"><a href="${esc(LISTS[list].home())}/">Back to ${esc(brand)}</a></p></main></body></html>`;
   return { statusCode: status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }, body };
 }
 
@@ -101,7 +115,9 @@ const CHECK_EMAIL = { title: 'Check your email', text: 'We sent you a link to co
 
 async function joinWaitlist(event) {
   const f = parseBody(event);
-  const reply = (status, o) => wantsJson(event) ? json(status, o) : page(status, o.title, `<p>${esc(o.text)}</p>`);
+  const list = listOf(f.list);
+  const L = LISTS[list];
+  const reply = (status, o) => wantsJson(event) ? json(status, o) : page(status, o.title, `<p>${esc(o.text)}</p>`, list);
 
   // Honeypot: real people never see or fill this field. Answer as if it worked.
   if (f.website) return reply(200, { ok: true, ...CHECK_EMAIL });
@@ -115,17 +131,19 @@ async function joinWaitlist(event) {
   // Respect earlier choices, and never say whether an address is on the list.
   const existing = await getContact(email);
   if (existing?.UnsubscribeAll) return reply(200, { ok: true, ...CHECK_EMAIL });
-  const optedIn = existing?.TopicPreferences?.some(t => t.TopicName === env.SES_WAITLIST_TOPIC && t.SubscriptionStatus === 'OPT_IN');
-  if (optedIn && parseAttrs(existing).interests?.includes(interest)) return reply(200, { ok: true, ...CHECK_EMAIL });
+  const optedIn = existing?.TopicPreferences?.some(t => t.TopicName === L.topic() && t.SubscriptionStatus === 'OPT_IN');
+  // For updates, being opted in is enough; the waitlist also asks for the same interest.
+  if (optedIn && (list !== 'waitlist' || parseAttrs(existing).interests?.includes(interest))) return reply(200, { ok: true, ...CHECK_EMAIL });
 
-  const confirmUrl = `${env.SITE_ORIGIN}/api/confirm?t=${sign({ a: 'confirm', e: email, n: name, u: use, i: interest, t: Date.now() })}`;
+  const token = { a: 'confirm', e: email, n: name, u: use, ...(list === 'waitlist' ? { i: interest } : {}), l: list, t: Date.now() };
+  const confirmUrl = `${env.SITE_ORIGIN}/api/confirm?t=${sign(token)}`;
   const greeting = name ? `Hi ${esc(name)},` : 'Hi,';
   const data = {
-    subject: 'Confirm your spot on the Daylight Uplink waitlist',
+    subject: L.subject,
     preheader: 'One click and you are on the list.',
     heading: 'Confirm your email',
-    body_html: `<p style="margin:0 0 14px;">${greeting}</p><p style="margin:0;">${tie('Someone, hopefully you, asked to join the Daylight Uplink waitlist with this address. Click below to confirm. If it was not you, ignore this email and nothing happens.')}</p>`,
-    body_text: `${name ? `Hi ${name},` : 'Hi,'}\n\nSomeone, hopefully you, asked to join the Daylight Uplink waitlist with this address. Confirm here:\n${confirmUrl}\n\nIf it was not you, ignore this email and nothing happens.`,
+    body_html: `<p style="margin:0 0 14px;">${greeting}</p><p style="margin:0;">${tie(`Someone, hopefully you, asked to ${L.ask} with this address. Click below to confirm. If it was not you, ignore this email and nothing happens.`)}</p>`,
+    body_text: `${name ? `Hi ${name},` : 'Hi,'}\n\nSomeone, hopefully you, asked to ${L.ask} with this address. Confirm here:\n${confirmUrl}\n\nIf it was not you, ignore this email and nothing happens.`,
     cta_url: confirmUrl,
     cta_label: 'Confirm my email',
     unsubscribe_url: unsubscribeUrl(email),
@@ -136,42 +154,44 @@ async function joinWaitlist(event) {
     ConfigurationSetName: env.SES_CONFIG_SET,
     Content: { Template: { TemplateName: env.SES_TEMPLATE, TemplateData: JSON.stringify(data) } },
   }));
-  console.log(JSON.stringify({ event: 'waitlist.requested', interest }));
+  console.log(JSON.stringify({ event: 'waitlist.requested', list, ...(list === 'waitlist' ? { interest } : {}) }));
   return reply(200, { ok: true, ...CHECK_EMAIL });
 }
 
 async function confirm(event) {
   const p = verify(event.queryStringParameters?.t);
+  const list = listOf(p?.l); // tokens issued before lists existed have no l: the waitlist
+  const L = LISTS[list];
   if (!p || p.a !== 'confirm' || Date.now() - p.t > CONFIRM_TTL_MS) {
-    return page(400, 'That link has expired', '<p>Confirmation links last a week. Join the waitlist again and we will send a new one.</p>');
+    const again = list === 'waitlist' ? 'Join the waitlist again' : 'Sign up again';
+    return page(400, 'That link has expired', `<p>Confirmation links last a week. ${again} and we will send a new one.</p>`, list);
   }
   const email = p.e;
   const existing = await getContact(email);
   const attrs = parseAttrs(existing);
-  const interests = [...new Set([...(attrs.interests || []), p.i])];
   const now = new Date().toISOString();
   const next = {
     ...attrs,
-    source: attrs.source || 'uplink-waitlist',
-    interests,
+    source: attrs.source || L.source,
+    ...(list === 'waitlist' ? { interests: [...new Set([...(attrs.interests || []), p.i])] } : {}),
     ...(p.n ? { name: p.n } : {}),
     ...(p.u ? { use: p.u } : {}),
-    waitlist_joined: attrs.waitlist_joined || now,
+    ...(list === 'waitlist' ? { waitlist_joined: attrs.waitlist_joined || now } : { updates_joined: attrs.updates_joined || now }),
     confirmed_at: now,
   };
   const input = {
     ContactListName: env.SES_CONTACT_LIST,
     EmailAddress: email,
     TopicPreferences: [
-      ...(existing?.TopicPreferences || []).filter(t => t.TopicName !== env.SES_WAITLIST_TOPIC),
-      { TopicName: env.SES_WAITLIST_TOPIC, SubscriptionStatus: 'OPT_IN' },
+      ...(existing?.TopicPreferences || []).filter(t => t.TopicName !== L.topic()),
+      { TopicName: L.topic(), SubscriptionStatus: 'OPT_IN' },
     ],
     UnsubscribeAll: false, // confirming is an explicit opt-in, so it clears an earlier unsubscribe
     AttributesData: JSON.stringify(next),
   };
   await ses.send(existing ? new UpdateContactCommand(input) : new CreateContactCommand(input));
-  console.log(JSON.stringify({ event: 'waitlist.confirmed', interest: p.i, existing: !!existing }));
-  return page(200, 'You are on the list', '<p>Thanks for confirming. We will email you when Daylight Uplink opens, and only about Uplink.</p>');
+  console.log(JSON.stringify({ event: 'waitlist.confirmed', list, ...(list === 'waitlist' ? { interest: p.i } : {}), existing: !!existing }));
+  return page(200, 'You are on the list', `<p>${L.done}</p>`, list);
 }
 
 async function unsubscribe(event) {
@@ -193,11 +213,24 @@ async function unsubscribe(event) {
   return page(200, 'You are unsubscribed', '<p>You will not get any more updates from Daylight Station. If that was a mistake, join the waitlist again.</p>');
 }
 
+// The main site's signup form posts here cross-origin; only that origin gets CORS headers.
+function cors(event) {
+  const origin = event.headers?.origin;
+  return env.STATION_ORIGIN && origin === env.STATION_ORIGIN ? { 'access-control-allow-origin': origin, vary: 'Origin' } : {};
+}
+
 export async function handler(event) {
   const method = event.requestContext?.http?.method || 'GET';
   const route = (event.rawPath || '/').replace(/^\/api/, '').replace(/\/+$/, '') || '/';
   try {
-    if (route === '/waitlist' && method === 'POST') return await joinWaitlist(event);
+    if (route === '/waitlist' && method === 'POST') {
+      const res = await joinWaitlist(event);
+      return { ...res, headers: { ...res.headers, ...cors(event) } };
+    }
+    if (route === '/waitlist' && method === 'OPTIONS') {
+      const h = cors(event);
+      return { statusCode: 204, headers: Object.keys(h).length ? { ...h, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'accept, content-type' } : {} };
+    }
     if (route === '/confirm' && method === 'GET') return await confirm(event);
     if (route === '/unsubscribe' && (method === 'GET' || method === 'POST')) return await unsubscribe(event);
     return json(404, { ok: false });
