@@ -15,7 +15,7 @@ const html = fs.readFileSync(path.join(src, 'index.template.html'), 'utf8').repl
 fs.writeFileSync(path.join(out, 'index.html'), html);
 // Sitemap: the public pages, dated by their last commit.
 import { execFileSync } from 'node:child_process';
-const SITE = 'https://uplink.daylightstation.dev';
+const SITE = 'https://uplink.daysidestation.dev';
 const lastmod = f => { try { return execFileSync('git', ['log', '-1', '--format=%cs', '--', f], { cwd: here, encoding: 'utf8' }).trim() || null; } catch { return null; } };
 const pages = [['/', 'src/index.template.html'], ['/privacy', 'src/privacy.html'], ['/terms', 'src/terms.html']];
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>

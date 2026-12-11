@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://uplink.daylightstation.dev/sitemap.xml
+Sitemap: https://uplink.daysidestation.dev/sitemap.xml

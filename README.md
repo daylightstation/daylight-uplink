@@ -1,8 +1,8 @@
-# Daylight Uplink
+# Dayside Uplink
 
-Daylight Uplink is the planned optional paid service for [Daylight Station](https://github.com/daylightstation/daylight-station): managed OAuth connections, encrypted secrets, data-mount backup, and one account for paid APIs. Your station stays at home, and everything Uplink does can also be done by self-hosting with your own accounts and keys.
+Dayside Uplink is the planned optional paid service for [Dayside Station](https://github.com/daysidestation/dayside-station): managed OAuth connections, encrypted secrets, data-mount backup, and one account for paid APIs. Your station stays at home, and everything Uplink does can also be done by self-hosting with your own accounts and keys.
 
-**Status:** in development. This repo currently holds only the landing page at <https://uplink.daylightstation.dev>. Pricing on the page is a placeholder.
+**Status:** in development. This repo currently holds only the landing page at <https://uplink.daysidestation.dev>. Pricing on the page is a placeholder.
 
 ## Landing page
 
